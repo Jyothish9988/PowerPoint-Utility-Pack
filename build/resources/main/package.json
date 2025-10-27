@@ -1,0 +1,294 @@
+{
+    "name": "PowerPoint Utility Pack",
+    "label": "[[label]]",
+    "description": "[[description]]",
+    "group": "com.automationanywhere",
+    "artifactName": "PowerPoint Utility Pack",
+    "packageVersion": "2.7.0-20251027-124712",
+    "codeVersion": "2.7.0-20251027-124712",
+    "author": "",
+    "commands": [
+        {
+            "name": "AddImageToSlide",
+            "label": "Add Image to Slide",
+            "description": "Adds an image to a PowerPoint slide. You can optionally position or scale it, or fill the slide with the image.",
+            "nodeLabel": "Add image to slide {{slideIndex}} in {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.AddImageToSlideCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "Updated PowerPoint File Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the PowerPoint file path after adding the image",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "description": "Full path to the PowerPoint (.pptx) file",
+                    "type": "FILE"
+                },
+                {
+                    "name": "imagePath",
+                    "label": "Image File Path",
+                    "description": "Full path of the image to insert",
+                    "type": "FILE"
+                },
+                {
+                    "name": "slideIndex",
+                    "label": "Slide Index",
+                    "description": "Slide number to insert image into (1-based). If empty, adds to the last slide",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "xPos",
+                    "label": "X Position",
+                    "description": "X coordinate (in points) where image starts (optional)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "yPos",
+                    "label": "Y Position",
+                    "description": "Y coordinate (in points) where image starts (optional)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "width",
+                    "label": "Width",
+                    "description": "Width of image (optional, ignored if 'Fill Slide' is true)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "height",
+                    "label": "Height",
+                    "description": "Height of image (optional, ignored if 'Fill Slide' is true)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "fillSlide",
+                    "label": "Fill Slide",
+                    "description": "If true, fills the entire slide with the image",
+                    "type": "BOOLEAN"
+                }
+            ]
+        },
+        {
+            "name": "CreateBlankSlide",
+            "label": "Create Blank Slide",
+            "description": "Creates a new PowerPoint file if it doesn't exist, or inserts a blank slide at a given position.",
+            "nodeLabel": "Create blank slide in {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.CreateBlankSlideCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "PowerPoint File Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the path of the PowerPoint file after adding the slide",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "type": "FILE"
+                },
+                {
+                    "name": "slideIndex",
+                    "label": "Insert After Slide Number (optional)",
+                    "description": "If empty, slide will be appended at the end",
+                    "type": "NUMBER"
+                }
+            ]
+        },
+        {
+            "name": "CreateSlideFromLayout",
+            "label": "Create Slide From Layout",
+            "description": "Creates a new PowerPoint slide from a predefined layout (Title, Content, Blank, etc.)",
+            "nodeLabel": "Create {{layoutType}} slide in {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.CreateSlideFromLayoutCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "PowerPoint File Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the path of the PowerPoint file after creating the slide",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "description": "Full path to the PowerPoint (.pptx) file to create or update",
+                    "type": "FILE"
+                },
+                {
+                    "name": "layoutType",
+                    "label": "Layout Type",
+                    "description": "Enter layout type such as TITLE, TITLE_AND_CONTENT, BLANK, SECTION_HEADER, TWO_CONTENT, etc.",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "titleText",
+                    "label": "Title Text",
+                    "description": "Text for the title placeholder (if applicable)",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "contentText",
+                    "label": "Content Text",
+                    "description": "Text for the content/body placeholder (if applicable)",
+                    "type": "TEXT"
+                }
+            ]
+        },
+        {
+            "name": "GetSlideNames",
+            "label": "Get Slide Names",
+            "description": "Returns a list of all slide names/titles in the PowerPoint file, along with the total count.",
+            "nodeLabel": "Get slide names and count from {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.GetSlideNamesCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "LIST",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "Slide Names",
+            "returnRequired": false,
+            "returnDescription": "List of slide names (titles) in the PowerPoint file",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "description": "Full path to the PowerPoint (.pptx) file to read",
+                    "type": "FILE"
+                }
+            ]
+        },
+        {
+            "name": "NewPresentation",
+            "label": "New PowerPoint Presentation",
+            "description": "Creates a new PowerPoint presentation (.pptx) with one blank slide.",
+            "nodeLabel": "Create new PowerPoint at {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutility.NewPresentationCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "File Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the path of the created PowerPoint file",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "Save File Path",
+                    "type": "FILE"
+                }
+            ]
+        },
+        {
+            "name": "ReplaceTextInSlide",
+            "label": "Replace Text in Slide",
+            "description": "Replaces specific text in a PowerPoint slide (.pptx).",
+            "nodeLabel": "Replace text in slide {{slideIndex}} of {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.ReplaceTextInSlideCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "PowerPoint File Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the path of the PowerPoint file after replacing text.",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "description": "Path of the PowerPoint (.pptx) file",
+                    "type": "FILE"
+                },
+                {
+                    "name": "slideIndex",
+                    "label": "Slide Index",
+                    "description": "Slide number (starting from 1)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "findText",
+                    "label": "Text to Find",
+                    "description": "Text you want to replace",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "replaceText",
+                    "label": "Replacement Text",
+                    "description": "Text to replace with",
+                    "type": "TEXT"
+                }
+            ]
+        },
+        {
+            "name": "ReplaceTextInTable",
+            "label": "Replace Text in Table",
+            "description": "Replaces specific text in all tables within a PowerPoint slide (.pptx)",
+            "nodeLabel": "Replace text in tables on slide {{slideIndex}} of {{filePath}}",
+            "allowedAgentTargets": [
+                "WINDOWS"
+            ],
+            "minimumControlRoomVersion": "8750",
+            "minimumBotAgentVersion": "20.11",
+            "mainClass": "com.example.botcommands.powerpointutilitypack.ReplaceTextInTableCommand",
+            "icon": "icons/Microsoft_Office_PowerPoint_Logo.png",
+            "returnType": "STRING",
+            "returnSubtype": "UNDEFINED",
+            "returnLabel": "Updated PowerPoint Path",
+            "returnRequired": false,
+            "returnDescription": "Returns the path of the PowerPoint file after text replacement",
+            "attributes": [
+                {
+                    "name": "filePath",
+                    "label": "PowerPoint File Path",
+                    "description": "Path to the PowerPoint (.pptx) file",
+                    "type": "FILE"
+                },
+                {
+                    "name": "slideIndex",
+                    "label": "Slide Index",
+                    "description": "Slide number (starting from 1)",
+                    "type": "NUMBER"
+                },
+                {
+                    "name": "findText",
+                    "label": "Text to Find",
+                    "description": "The text to search for in table cells",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "replaceText",
+                    "label": "Replacement Text",
+                    "description": "The text that will replace the found text",
+                    "type": "TEXT"
+                }
+            ]
+        }
+    ]
+}
